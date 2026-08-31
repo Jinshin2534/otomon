@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>音紋 — 音を数学の模様に</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌀</text></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>音紋<span class="subtitle">— 音を数学の模様に</span></h1>
+        <nav id="modes">
+          <button data-mode="chladni" class="active">クラドニ図形</button>
+          <button data-mode="lissajous">リサージュ</button>
+          <button data-mode="rose">バラ曲線</button>
+          <button data-mode="phase">位相織り</button>
+        </nav>
+        <div class="actions">
+          <button id="btn-source" title="音源切替" hidden>🎤</button>
+          <button id="btn-pause" title="一時停止">⏸</button>
+          <button id="btn-save" title="PNG保存">💾</button>
+        </div>
+      </header>
+      <main>
+        <canvas id="canvas"></canvas>
+        <div id="hint" hidden>音が小さいみたい。声を出すか、楽器を鳴らしてみて</div>
+        <div id="overlay">
+          <div class="overlay-card">
+            <h2>🌀 音紋</h2>
+            <p>
+              マイクの音をリアルタイム解析して、数学の模様に変換します。<br />
+              模様は飾りではなく、画面下の数式と実測値だけから描いています。
+            </p>
+            <div class="overlay-buttons">
+              <button id="btn-start-mic">🎤 マイクで始める</button>
+              <button id="btn-start-demo">▶ デモ音で見る</button>
+            </div>
+            <p class="note">音はすべて端末内で処理され、どこにも送信されません。</p>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <div id="formula">u(x,y) = cos nπx·cos mπy − cos mπx·cos nπy</div>
+        <div id="readout">—</div>
+        <div id="meter"><div id="meter-fill"></div></div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
